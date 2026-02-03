@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💘</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      text-align: center;
+    }
+
+    .box {
+      background: rgba(0,0,0,0.5);
+      padding: 40px;
+      border-radius: 20px;
+      color: white;
+      max-width: 90%;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #f44336;
+      color: white;
+    }
+
+    #success {
+      display: none;
+      font-size: 2.8rem;
+      text-shadow: 0 0 15px pink;
+    }
+
+    #endGif {
+      margin-top: 25px;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box" id="questionBox">
+    <h1>Vaani, will you be my Valentine? 💖</h1>
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+
+  <div class="box" id="success">
+    YAYYYYY VAANI!! 💘🥹  
+    <br>You’re officially my Valentine 🫶
+    <br>
+    <img id="endGif" src="https://i.pinimg.com/originals/29/c7/ed/29c7edfb6df189e313354fb3423ce333.gif" alt="Celebration GIF">
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const questionBox = document.getElementById("questionBox");
+    const successBox = document.getElementById("success");
+
+    const noMessages = [
+      "Are you sure? 😐",
+      "Think again 🤨",
+      "Please click Yes 😭",
+      "Don’t break my heart 🥺",
+      "LAST CHANCE 💔"
+    ];
+
+    let clickCount = 0;
+    let yesSize = 1;
+
+    noBtn.onclick = function () {
+      if (clickCount < noMessages.length) {
+        noBtn.innerText = noMessages[clickCount];
+      }
+      yesSize += 0.25;
+      yesBtn.style.transform = "scale(" + yesSize + ")";
+      clickCount++;
+    };
+
+    yesBtn.onclick = function () {
+      questionBox.style.display = "none";
+      successBox.style.display = "block";
+    };
+  </script>
+
+</body>
+</html>
+z
